@@ -1,0 +1,95 @@
+{
+  "info": {
+    "name": "AI Purchase Order Reconciliation Agent",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "runId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health",
+        "header": []
+      }
+    },
+    {
+      "name": "Configuration",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/config",
+        "header": []
+      }
+    },
+    {
+      "name": "Run sample",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/runs",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"po_ref\": \"DEMO-PO-104\",\n  \"receipt_po_ref\": \"DEMO-PO-104\",\n  \"invoice_po_ref\": \"DEMO-PO-104\",\n  \"invoice_ref\": \"DEMO-INV-104\",\n  \"po_lines\": \"FILTER-A1,12,20.50\\nVALVE-B2,8,40.00\",\n  \"receipt_lines\": \"FILTER-A1,12\\nVALVE-B2,8\",\n  \"invoice_lines\": \"FILTER-A1,13,20.50\\nVALVE-B02,8,40.00\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"runId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "History",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/runs",
+        "header": []
+      }
+    },
+    {
+      "name": "Record review",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/runs/{{runId}}/action",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"Record exception escalation\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Export run",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/runs/{{runId}}/download",
+        "header": []
+      }
+    }
+  ]
+}
