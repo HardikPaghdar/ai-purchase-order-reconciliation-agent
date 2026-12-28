@@ -1,0 +1,70 @@
+{
+  "brand": "AP Reconcile",
+  "icon": "\u25a4",
+  "industry": "PROCUREMENT & ACCOUNTS PAYABLE",
+  "title": "AI Purchase Order Reconciliation Agent",
+  "accent": "#3856a5",
+  "tint": "#edf1ff",
+  "description": "Compare purchase orders, goods receipts and invoices, find discrepancies, and suggest SKU corrections for review.",
+  "form_title": "Three-way match inputs",
+  "form_subtitle": "Fictional DEMO document IDs; enter CSV rows with no headings. USD, whole quantities, exact cents.",
+  "steps": [
+    [
+      "Validate inputs",
+      "Check document references and lines"
+    ],
+    [
+      "Reconcile",
+      "Compare PO, receipts and invoices"
+    ],
+    [
+      "Review exceptions",
+      "Approve exact matches or escalate"
+    ]
+  ],
+  "fields": [
+    {
+      "name": "po_ref",
+      "label": "Purchase order reference"
+    },
+    {
+      "name": "receipt_po_ref",
+      "label": "Goods receipt PO reference"
+    },
+    {
+      "name": "invoice_po_ref",
+      "label": "Invoice PO reference"
+    },
+    {
+      "name": "invoice_ref",
+      "label": "Invoice reference"
+    },
+    {
+      "name": "po_lines",
+      "label": "PO lines \u00b7 SKU,quantity,unit price",
+      "type": "textarea",
+      "rows": 3
+    },
+    {
+      "name": "receipt_lines",
+      "label": "Receipt lines \u00b7 SKU,quantity",
+      "type": "textarea",
+      "rows": 3
+    },
+    {
+      "name": "invoice_lines",
+      "label": "Invoice lines \u00b7 SKU,quantity,unit price",
+      "type": "textarea",
+      "rows": 3
+    }
+  ],
+  "sample": {
+    "po_ref": "DEMO-PO-104",
+    "receipt_po_ref": "DEMO-PO-104",
+    "invoice_po_ref": "DEMO-PO-104",
+    "invoice_ref": "DEMO-INV-104",
+    "po_lines": "FILTER-A1,12,20.50\nVALVE-B2,8,40.00",
+    "receipt_lines": "FILTER-A1,12\nVALVE-B2,8",
+    "invoice_lines": "FILTER-A1,13,20.50\nVALVE-B02,8,40.00"
+  }
+}

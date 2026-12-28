@@ -1,0 +1,9 @@
+{
+  "po_ref": "DEMO-PO-104",
+  "receipt_po_ref": "DEMO-PO-104",
+  "invoice_po_ref": "DEMO-PO-104",
+  "invoice_ref": "DEMO-INV-104",
+  "po_lines": "FILTER-A1,12,20.50\nVALVE-B2,8,40.00",
+  "receipt_lines": "FILTER-A1,12\nVALVE-B2,8",
+  "invoice_lines": "FILTER-A1,12,20.50\nVALVE-B2,8,40.00"
+}

@@ -2,7 +2,6 @@ __pycache__/
 *.py[cod]
 .venv/
 .env
-*.sqlite3
-*.sqlite3-*
-.DS_Store
+*.sqlite3*
 browser-screenshots/
+.pytest_cache/
