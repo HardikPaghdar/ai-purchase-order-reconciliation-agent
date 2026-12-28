@@ -6,6 +6,22 @@ Compare purchase orders, goods receipts and invoices, find discrepancies, and su
 
 **Interactive local case study** · Python · FastAPI · SQLite · responsive browser dashboard · no API key
 
+## Live application screenshots
+
+Captured from the running FastAPI dashboard in a real Chromium browser via the [successful GitHub Actions workflow](https://github.com/HardikPaghdar/ai-purchase-order-reconciliation-agent/actions/runs/52232561373). All displayed data is synthetic.
+
+### Workflow result
+
+![Actual dashboard after running the sample](docs/images/browser-workflow.png)
+
+### Human review recorded
+
+![Actual dashboard after confirmation](docs/images/browser-confirmed.png)
+
+[Mobile screenshot](docs/images/browser-mobile.png) · [API execution report](docs/images/workflow.png) · [API review report](docs/images/confirmed.png)
+
+The API reports are generated from executed API responses, not mock application screenshots.
+
 ## Case study
 An accounts-payable team wants to reduce manual work checking a purchase order against the goods receipt and vendor invoice while keeping approval under explicit human control.
 
